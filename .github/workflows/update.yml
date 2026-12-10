@@ -1,0 +1,50 @@
+name: update
+
+on:
+  schedule:
+    # Daily at 06:17 UTC (off the hour, after most Discord release pushes)
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so we can push
+          fetch-depth: 0
+          # Push as the repo owner, not the bot
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: DeterminateSystems/nix-installer-action@main
+
+      - uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Re-pin versions.json with the latest Phoenix builds
+        run: nix run .#update
+
+      - name: Update flake inputs (nixpkgs + phoenix-patcher)
+        run: nix flake update
+
+      - name: Build every target to verify the patcher still works
+        run: nix build .#linux-x64 .#linux-arm64 .#osx-x64 .#osx-arm64
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "discord-phoenix-update-bot"
+          git config user.email "discord-phoenix-update-bot@users.noreply.github.com"
+          git add versions.json flake.lock
+          if git diff --staged --quiet; then
+            echo "No version changes."
+            exit 0
+          fi
+          git commit -m "chore: update Discord Phoenix builds and flake inputs"
+          git push origin HEAD:main
