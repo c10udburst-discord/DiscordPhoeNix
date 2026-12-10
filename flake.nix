@@ -96,9 +96,10 @@
           # `nix run .#update -- versions.json`).
           update = {
             type = "app";
-            program = pkgs.writeShellScript "discord-phoenix-update" ''
-              exec ${pkgs.python3.interpreter} ${./update.py} "$@"
-            '';
+            program =
+              "${pkgs.writeShellScript "discord-phoenix-update" ''
+                exec ${pkgs.python3.interpreter} ${./update.py} "$@"
+              ''}";
             meta.description = "Re-pin versions.json with the latest Discord Phoenix builds";
           };
         }
