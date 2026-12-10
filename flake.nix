@@ -89,6 +89,7 @@
           default = {
             type = "app";
             program = "${mkPackage system hostTarget.${system}}/bin/discord-phoenix";
+            meta.description = "Run Discord Phoenix (patched, built from source pin)";
           };
           # Re-pin versions.json with the latest Phoenix releases. Run from the
           # repository root: `nix run .#update` (or pass a path:
@@ -98,6 +99,7 @@
             program = pkgs.writeShellScript "discord-phoenix-update" ''
               exec ${pkgs.python3.interpreter} ${./update.py} "$@"
             '';
+            meta.description = "Re-pin versions.json with the latest Discord Phoenix builds";
           };
         }
       );

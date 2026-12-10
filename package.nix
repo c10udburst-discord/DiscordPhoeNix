@@ -232,7 +232,7 @@ let
 
     # Patching invalidates Discord's code signature. When building on macOS,
     # restore a runnable state with an ad-hoc signature.
-    ${optionalString stdenv.isDarwin ''
+    ${optionalString stdenv.hostPlatform.isDarwin ''
       codesign --force --deep --sign - "$out/Applications/$(basename "$app_dir")" || \
         echo "warning: ad-hoc codesign failed; the app may need manual re-signing" >&2
     ''}
