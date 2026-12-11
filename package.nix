@@ -131,12 +131,22 @@ let
     wayland
   ]
   ++ [
-    gst_all_1.gstreamer
+    gst_all_1.gstreamer.out # the attribute itself is the `bin` output
+    gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-good
     gst_all_1.gst-plugins-bad
   ];
 
   libPath = lib.makeLibraryPath runtimeLibs;
+
+  # GStreamer doesn't discover plugins via LD_LIBRARY_PATH; the scanner needs
+  # the plugin directories explicitly (libgstapp et al. ship in base).
+  gstPluginPath = lib.makeSearchPath "lib/gstreamer-1.0" [
+    gst_all_1.gstreamer.out # coreelements: capsfilter, queue, appsrc, ...
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+  ];
 
   desktopItem = makeDesktopItem {
     name = "discord-phoenix";
@@ -205,7 +215,8 @@ let
       --add-flags "''${NIXOS_OZONE_WL:+''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
       --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
       --prefix GDK_PIXBUF_MODULE_FILE : "${gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
-      --prefix LD_LIBRARY_PATH : "$out/opt/discord-phoenix:$out/opt/discord-phoenix/lib/discord-phoenix:${libPath}"
+      --prefix LD_LIBRARY_PATH : "$out/opt/discord-phoenix:$out/opt/discord-phoenix/lib/discord-phoenix:${libPath}" \
+      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${gstPluginPath}"
 
     ln -s "${desktopItem}/share/applications" $out/share/
 
