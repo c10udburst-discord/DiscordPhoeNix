@@ -19,11 +19,11 @@
     "phoenix-patcher": {
       "flake": false,
       "locked": {
-        "lastModified": 1796821350,
-        "narHash": "sha256-usV5dQ+7CKx8XOsy/3BLofog3NO3ZAX6UsiBYj0540M=",
+        "lastModified": 1797159415,
+        "narHash": "sha256-IlxO/v4RGfov7Cc2/zUsQ+Yb9w9avz3hDEWGo4sZDtA=",
         "owner": "Vendicated",
         "repo": "DiscordPhoenixPatcher",
-        "rev": "839a0ad57e7e70b14f6f64bd3693b9b46e478e03",
+        "rev": "7c23b6f9089541c945c53e6f17e3625af518eba9",
         "type": "github"
       },
       "original": {
