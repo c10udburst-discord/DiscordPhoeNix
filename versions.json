@@ -7,24 +7,24 @@
     "version": "2.0.2"
   },
   "linux-x64": {
-    "sha256": "253df6c909d67dcc0086a0ddc2b946dd1f8fbd455010093b89b55af6723a4e2c",
-    "size": 363359139,
-    "sri": "sha256-JT32yQnWfcwAhqDdwrlG3R+PvUVQEAk7ibVa9nI6Tiw=",
-    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101686/full.distro",
-    "version": "2.0.101686"
+    "sha256": "9f61eb27b665b2cdb22d77c286f62041c1a603a37b678565e51e9d8d95f1e141",
+    "size": 368057781,
+    "sri": "sha256-n2HrJ7Zlss2yLXfChvYgQcGmA6N7Z4Vl5R6djZXx4UE=",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101991/full.distro",
+    "version": "2.0.101991"
   },
   "osx-arm64": {
-    "sha256": "23ef4f3912905b54fa8f7e7695d5f6524c942e22a6b7875997f586fd6b5a947c",
-    "size": 338618195,
-    "sri": "sha256-I+9PORKQW1T6j352ldX2UkyULiKmt4dZl/WG/WtalHw=",
-    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101686/full.distro",
-    "version": "2.0.101686"
+    "sha256": "4abe369982a2b29f14d7c49e0ea9c6ec8d41247dd356fe65e67c2886b2733b7f",
+    "size": 342682625,
+    "sri": "sha256-Sr42mYKisp8U18SeDqnG7I1BJH3TVv5l5nwohrJzO38=",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101991/full.distro",
+    "version": "2.0.101991"
   },
   "osx-x64": {
-    "sha256": "10e53b8403e68788f49f0dd1b7fe467c1fb06d7306d2831f6f16dd3d1921f670",
-    "size": 357470070,
-    "sri": "sha256-EOU7hAPmh4j0nw3Rt/5GfB+wbXMG0oMfbxbdPRkh9nA=",
-    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.101686/full.distro",
-    "version": "2.0.101686"
+    "sha256": "a366db8358ed1bfdc7560f8d44fedbc58816a8cf28b10cea5d4e527de53a0b5e",
+    "size": 361652127,
+    "sri": "sha256-o2bbg1jtG/3HVg+NRP7bxYgWqM8osQzqXU5SfeU6C14=",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.101991/full.distro",
+    "version": "2.0.101991"
   }
 }
